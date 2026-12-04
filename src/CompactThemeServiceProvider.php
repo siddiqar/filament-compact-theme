@@ -26,18 +26,21 @@ class CompactThemeServiceProvider extends PackageServiceProvider
             });
     }
 
+    public function packageRegistered(): void
+    {
+        if ((bool) config('filament-compact-theme.auto_apply', true)) {
+            Panel::configureUsing(function (Panel $panel): void {
+                $panel->plugin(CompactThemePlugin::make());
+            });
+        }
+    }
+
     public function packageBooted(): void
     {
         FilamentAsset::register(
             $this->getAssets(),
             $this->getAssetPackageName(),
         );
-
-        if ((bool) config('filament-compact-theme.auto_apply', true)) {
-            Panel::configureUsing(function (Panel $panel): void {
-                $panel->plugin(CompactThemePlugin::make());
-            });
-        }
     }
 
     protected function getAssetPackageName(): ?string
