@@ -1,0 +1,1989 @@
+/*
+ * Compact Theme for Filament v5 (Desktop & Mobile)
+ * https://filamentphp.com/docs/5.x/styling/overview#making-a-panel-more-compact
+ *
+ * Rules are placed inside `@layer components` after the vendor import using
+ * exact Filament v5 hook selectors so that:
+ *   1. Equal-specificity overrides cleanly win via source order.
+ *   2. Higher-specificity vendor exceptions (e.g. collapsed sidebar `lg:px-0`,
+ *      database notifications modal `p-0`, inline input prefixes `ps-0`,
+ *      chart empty states `p-0`, uncontained builder `p-0`) remain intact.
+ *   3. `@layer utilities` classes in Blade views always take precedence.
+ *
+ * Default Filament values are noted in inline comments.
+ */
+
+@layer components {
+    /* ------------------------------------------------------------------ */
+    /* 1. Panel Layout, Page, Header & Simple Layout (`filament`)         */
+    /* ------------------------------------------------------------------ */
+
+    .fi-body {
+        --topbar-height: 3.25rem; /* 4rem */
+    }
+
+    .fi-body > .fi-layout-sidebar-toggle-btn-ctn {
+        @apply ps-3 pt-3; /* ps-5 pt-5 */
+    }
+
+    .fi-main {
+        @apply px-3 md:px-4 lg:px-6; /* px-4 md:px-6 lg:px-8 */
+    }
+
+    .fi-page-header-main-ctn {
+        @apply gap-y-3 py-3 sm:gap-y-5 sm:py-5; /* gap-y-8 py-8 */
+    }
+
+    .fi-page-content {
+        @apply gap-y-3 sm:gap-y-5; /* gap-y-8 */
+    }
+
+    .fi-page.fi-page-has-sub-navigation .fi-page-main {
+        @apply gap-3 md:gap-5; /* gap-8 */
+    }
+
+    .fi-page-sub-navigation-sidebar-ctn {
+        @apply md:w-52; /* w-72 */
+    }
+
+    .fi-page-sub-navigation-sidebar {
+        @apply gap-y-4; /* gap-y-7 */
+    }
+
+    .fi-header {
+        @apply gap-2 sm:gap-3; /* gap-4 */
+    }
+
+    .fi-header .fi-breadcrumbs {
+        @apply mb-1.5; /* mb-2 */
+    }
+
+    .fi-header-heading {
+        @apply text-xl sm:text-2xl; /* text-2xl sm:text-3xl */
+    }
+
+    .fi-header-subheading {
+        @apply mt-0.5 text-sm sm:mt-1 sm:text-base; /* mt-2 text-lg */
+    }
+
+    .fi-header-actions-ctn {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-simple-layout-header {
+        @apply h-12 gap-x-3 pe-3 md:pe-4 lg:pe-6; /* h-16 gap-x-4 pe-4 md:pe-6 lg:pe-8 */
+    }
+
+    .fi-simple-main {
+        @apply my-6 px-4 py-5 sm:my-10 sm:px-8 sm:py-8; /* my-16 px-6 py-12 sm:px-12 */
+    }
+
+    .fi-simple-page-content {
+        @apply gap-y-3 sm:gap-y-4; /* gap-y-6 */
+    }
+
+    .fi-simple-header .fi-logo {
+        @apply mb-3; /* mb-4 */
+    }
+
+    .fi-simple-header-heading {
+        @apply text-xl; /* text-2xl */
+    }
+
+    .fi-simple-header-subheading {
+        @apply mt-1; /* mt-2 */
+    }
+
+    .fi-simple-user-menu-ctn {
+        @apply gap-x-2.5; /* gap-x-4 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 2. Topbar, Sidebar, Menus & Global Search (`filament`)             */
+    /* ------------------------------------------------------------------ */
+
+    .fi-topbar {
+        @apply px-3 lg:px-4; /* px-4 */
+    }
+
+    .fi-topbar-open-sidebar-btn,
+    .fi-topbar-close-sidebar-btn {
+        @apply me-2.5! lg:me-0!; /* me-4! lg:me-0! */
+    }
+
+    .fi-topbar-start {
+        @apply me-4; /* me-6 */
+    }
+
+    .fi-topbar-start .fi-logo {
+        @apply ms-2; /* ms-3 */
+    }
+
+    .fi-topbar-collapse-sidebar-btn-ctn {
+        @apply w-8; /* w-9 */
+    }
+
+    .fi-topbar-nav-groups {
+        @apply ms-2 me-2 gap-x-2 lg:my-1.5; /* ms-4 me-4 gap-x-4 lg:my-2 */
+    }
+
+    .fi-topbar-end {
+        @apply gap-x-2 sm:gap-x-3; /* gap-x-4 */
+    }
+
+    .fi-topbar-item-btn {
+        @apply gap-x-1.5 px-2.5 py-1.5; /* gap-x-2 px-3 py-2 */
+    }
+
+    .fi-sidebar {
+        --sidebar-footer-margin-x: calc(var(--spacing) * 3); /* * 4 */
+    }
+
+    .fi-body-has-topbar .fi-sidebar-header {
+        @apply px-4; /* px-6 */
+    }
+
+    :not(.fi-body-has-topbar) .fi-sidebar-header {
+        @apply px-3; /* px-4 */
+    }
+
+    :not(.fi-body-has-topbar) .fi-sidebar-header .fi-logo {
+        @apply ms-2; /* ms-3 */
+    }
+
+    .fi-sidebar-header-controls {
+        @apply after:mx-3 after:mt-2; /* after:mx-4 after:mt-3 */
+    }
+
+    .fi-sidebar-nav {
+        @apply gap-y-3 px-3 py-3 sm:gap-y-4 sm:px-4 sm:py-4; /* gap-y-7 px-6 py-8 */
+    }
+
+    .fi-sidebar-nav-groups {
+        @apply gap-y-3 sm:gap-y-4; /* gap-y-7 */
+    }
+
+    .fi-sidebar-group-btn,
+    .fi-sidebar-group-dropdown-trigger-btn {
+        @apply gap-x-2 px-2 py-1.5; /* gap-x-3 p-2 */
+    }
+
+    .fi-sidebar-item-btn,
+    .fi-sidebar-database-notifications-btn {
+        @apply gap-x-2 px-2 py-1.5; /* gap-x-3 p-2 */
+    }
+
+    .fi-sidebar-item-grouped-border {
+        @apply size-5; /* size-6 */
+    }
+
+    .fi-sidebar-footer {
+        @apply mb-2 gap-y-2 pt-2; /* mb-3 gap-y-3 pt-3 */
+    }
+
+    .fi-sidebar .fi-tenant-menu {
+        @apply mx-3 mt-2; /* mx-4 mt-3 */
+    }
+
+    .fi-sidebar .fi-global-search-ctn {
+        @apply mx-3 mt-2; /* mx-3 mt-3 */
+    }
+
+    .fi-tenant-menu-trigger,
+    .fi-sidebar .fi-user-menu-trigger {
+        @apply gap-x-2 px-2 py-1.5; /* gap-x-3 p-2 */
+    }
+
+    .fi-theme-switcher-btn {
+        @apply px-2 py-1.5; /* p-2 */
+    }
+
+    .fi-global-search-results-ctn {
+        @apply inset-x-3 mt-1.5; /* inset-x-4 mt-2 */
+    }
+
+    .fi-global-search-result-link {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-global-search-result-group-header {
+        @apply px-2.5 py-1.5 sm:px-3; /* px-4 py-2 */
+    }
+
+    .fi-global-search-no-results-message {
+        @apply px-2.5 py-2.5 sm:px-3 sm:py-3; /* px-4 py-4 */
+    }
+
+    .fi-global-search-result-actions {
+        @apply mt-2 gap-x-2 px-2.5 pb-2.5 sm:px-3 sm:pb-3; /* mt-3 gap-x-3 px-4 pb-4 */
+    }
+
+    .fi-account-widget .fi-section-content,
+    .fi-filament-info-widget .fi-section-content {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-filament-info-widget-version {
+        @apply mt-1; /* mt-2 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 3. Support Primitives & Actions (`support`, `actions`)             */
+    /* ------------------------------------------------------------------ */
+
+    .fi-ac {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-breadcrumbs ol,
+    .fi-breadcrumbs ol li {
+        @apply gap-x-1.5; /* gap-x-2 */
+    }
+
+    .fi-btn {
+        @apply gap-1 px-2.5 py-1.5; /* gap-1.5 px-3 py-2 (32px height) */
+    }
+
+    .fi-btn.fi-size-xs {
+        @apply px-1.5 py-1; /* px-2 py-1.5 */
+    }
+
+    .fi-btn.fi-size-sm {
+        @apply px-2 py-1.5; /* px-2.5 py-1.5 (32px height) */
+    }
+
+    .fi-btn.fi-size-lg {
+        @apply px-3 py-2; /* px-3.5 py-2.5 */
+    }
+
+    .fi-btn.fi-size-xl {
+        @apply px-3.5 py-2.5; /* px-4 py-3 */
+    }
+
+    /* Icon buttons: shrunk 1 spacing unit (4px) with matched negative margins */
+    .fi-icon-btn {
+        @apply -m-1.5 size-8; /* -m-2 size-9 */
+    }
+
+    .fi-icon-btn.fi-size-md:has(.fi-icon.fi-size-sm) {
+        @apply -m-2; /* -m-2.5 */
+    }
+
+    .fi-icon-btn.fi-size-md:has(.fi-icon.fi-size-lg) {
+        @apply -m-1; /* -m-1.5 */
+    }
+
+    .fi-icon-btn.fi-size-xs {
+        @apply -m-0.5 size-6; /* size-7 */
+    }
+
+    .fi-icon-btn.fi-size-xs:has(.fi-icon.fi-size-sm) {
+        @apply -m-1; /* -m-1.5 */
+    }
+
+    .fi-icon-btn.fi-size-xs:has(.fi-icon.fi-size-md) {
+        @apply -m-0.5; /* -m-1 */
+    }
+
+    .fi-icon-btn.fi-size-xs:has(.fi-icon.fi-size-lg) {
+        @apply m-0; /* -m-0.5 */
+    }
+
+    .fi-icon-btn.fi-size-sm {
+        @apply -m-1 size-7; /* size-8 */
+    }
+
+    .fi-icon-btn.fi-size-sm:has(.fi-icon.fi-size-sm) {
+        @apply -m-1.5; /* -m-2 */
+    }
+
+    .fi-icon-btn.fi-size-sm:has(.fi-icon.fi-size-md) {
+        @apply -m-1; /* -m-1.5 */
+    }
+
+    .fi-icon-btn.fi-size-sm:has(.fi-icon.fi-size-lg) {
+        @apply -m-0.5; /* -m-1 */
+    }
+
+    .fi-icon-btn.fi-size-lg {
+        @apply -m-2 size-9; /* size-10 */
+    }
+
+    .fi-icon-btn.fi-size-lg:has(.fi-icon.fi-size-sm) {
+        @apply -m-2.5; /* -m-3 */
+    }
+
+    .fi-icon-btn.fi-size-lg:has(.fi-icon.fi-size-md) {
+        @apply -m-2; /* -m-2.5 */
+    }
+
+    .fi-icon-btn.fi-size-lg:has(.fi-icon.fi-size-lg) {
+        @apply -m-1.5; /* -m-2 */
+    }
+
+    .fi-icon-btn.fi-size-xl {
+        @apply -m-2.5 size-10; /* size-11 */
+    }
+
+    .fi-icon-btn.fi-size-xl:has(.fi-icon.fi-size-sm) {
+        @apply -m-3; /* -m-3.5 */
+    }
+
+    .fi-icon-btn.fi-size-xl:has(.fi-icon.fi-size-md) {
+        @apply -m-2.5; /* -m-3 */
+    }
+
+    .fi-icon-btn.fi-size-xl:has(.fi-icon.fi-size-lg) {
+        @apply -m-2; /* -m-2.5 */
+    }
+
+    .fi-badge {
+        @apply min-w-5 px-1.5 py-0.5; /* min-w-6 px-2 py-1 */
+    }
+
+    .fi-badge .fi-badge-delete-btn {
+        @apply -my-0.5 -ms-0.5 -me-1.5 p-0.5; /* -my-1 -ms-1 -me-2 p-1 */
+    }
+
+    .fi-badge.fi-size-sm {
+        @apply min-w-4 px-1 py-0.5; /* min-w-5 px-1.5 py-0.5 */
+    }
+
+    .fi-badge.fi-size-sm .fi-badge-delete-btn {
+        @apply -me-1; /* -me-1.5 */
+    }
+
+    .fi-badge.fi-size-xs {
+        @apply min-w-4 px-0.5 py-0;
+    }
+
+    .fi-callout {
+        @apply gap-2 p-2.5 sm:p-3; /* gap-3 p-4 */
+    }
+
+    .fi-callout .fi-callout-main,
+    .fi-callout .fi-callout-footer {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-dropdown-header {
+        @apply gap-1.5 px-2.5 py-1.5; /* gap-2 p-3 */
+    }
+
+    .fi-dropdown-list-item {
+        @apply gap-1.5 px-2 py-1.5; /* gap-2 p-2 */
+    }
+
+    .fi-empty-state {
+        @apply px-4 py-6 sm:py-8; /* px-6 py-12 */
+    }
+
+    .fi-empty-state .fi-empty-state-icon-bg {
+        @apply mb-2.5 p-2; /* mb-4 p-3 */
+    }
+
+    .fi-empty-state .fi-empty-state-footer {
+        @apply mt-3 sm:mt-4; /* mt-6 */
+    }
+
+    .fi-empty-state.fi-compact {
+        @apply py-4; /* py-6 */
+    }
+
+    .fi-empty-state.fi-compact .fi-empty-state-content {
+        @apply gap-2.5; /* gap-4 */
+    }
+
+    .fi-empty-state.fi-compact .fi-empty-state-footer {
+        @apply mt-3; /* mt-4 */
+    }
+
+    .fi-fieldset > legend {
+        @apply -ms-1.5 px-1.5; /* -ms-2 px-2 */
+    }
+
+    .fi-fieldset:not(.fi-fieldset-not-contained) {
+        @apply p-3 sm:p-4; /* p-6 */
+    }
+
+    .fi-fieldset.fi-fieldset-not-contained {
+        @apply pt-3 sm:pt-4; /* pt-6 */
+    }
+
+    .fi-pagination {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-pagination .fi-pagination-item-btn {
+        @apply px-2 py-1.5; /* p-2 */
+    }
+
+    .fi-pagination .fi-pagination-item-btn .fi-pagination-item-label {
+        @apply px-1; /* px-1.5 */
+    }
+
+    .fi-tabs:not(.fi-contained) {
+        @apply p-1 sm:p-1.5; /* p-2 */
+    }
+
+    .fi-tabs.fi-contained {
+        @apply px-2 py-1.5 sm:px-2.5 sm:py-2; /* px-3 py-2.5 */
+    }
+
+    .fi-tabs-item {
+        @apply gap-x-1.5 px-2 py-1.5 sm:px-2.5; /* gap-x-2 px-3 py-2 */
+    }
+
+    .fi-async-component > .fi-async-component-loading,
+    .fi-async-component-error {
+        @apply min-h-8; /* min-h-9 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 4. Sections (`support/section.css`)                                */
+    /* ------------------------------------------------------------------ */
+
+    .fi-section:not(.fi-section-not-contained):not(.fi-divided)
+        > .fi-section-content-ctn
+        > .fi-section-content {
+        @apply p-3 sm:p-4; /* p-6 */
+    }
+
+    .fi-section:not(.fi-section-not-contained).fi-divided
+        > .fi-section-content-ctn
+        > .fi-section-content
+        > * {
+        @apply p-3 sm:p-4; /* p-6 */
+    }
+
+    .fi-section:not(.fi-section-not-contained):not(.fi-aside)
+        > .fi-section-header {
+        @apply px-3 py-2 sm:px-4 sm:py-2.5; /* px-6 py-4 */
+    }
+
+    .fi-section:not(.fi-section-not-contained)
+        > .fi-section-content-ctn
+        > .fi-section-footer {
+        @apply px-3 py-2 sm:px-4 sm:py-2.5; /* px-6 py-4 */
+    }
+
+    .fi-section:not(.fi-section-not-contained).fi-compact:not(.fi-aside)
+        > .fi-section-header {
+        @apply px-2.5 py-1.5 sm:px-3 sm:py-2; /* px-4 py-2.5 */
+    }
+
+    .fi-section:not(.fi-section-not-contained).fi-compact:not(.fi-divided)
+        > .fi-section-content-ctn
+        > .fi-section-content {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-section:not(.fi-section-not-contained).fi-compact.fi-divided
+        > .fi-section-content-ctn
+        > .fi-section-content
+        > * {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-section:not(.fi-section-not-contained).fi-compact
+        > .fi-section-content-ctn
+        > .fi-section-footer {
+        @apply px-2.5 py-1.5 sm:px-3 sm:py-2; /* px-4 py-2.5 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside) {
+        @apply gap-y-2.5; /* gap-y-4 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside):not(.fi-collapsed)
+        > .fi-section-content-ctn {
+        @apply gap-y-2.5; /* gap-y-4 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside).fi-divided
+        > .fi-section-content-ctn
+        > .fi-section-content
+        > * {
+        @apply py-3 sm:py-4; /* py-6 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside).fi-compact {
+        @apply gap-y-2; /* gap-y-2.5 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside).fi-compact
+        > .fi-section-content-ctn {
+        @apply gap-y-2; /* gap-y-2.5 */
+    }
+
+    .fi-section.fi-section-not-contained:not(.fi-aside).fi-compact.fi-divided
+        > .fi-section-content-ctn
+        > .fi-section-content
+        > * {
+        @apply py-2.5 sm:py-3; /* py-4 */
+    }
+
+    .fi-section.fi-aside {
+        @apply gap-x-4 gap-y-2.5 sm:gap-y-3; /* gap-x-6 gap-y-4 */
+    }
+
+    .fi-section > .fi-section-header,
+    .fi-section .fi-section-header-content {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-section
+        > .fi-section-header
+        > .fi-section-header-content
+        > .fi-section-header-after-ctn:has(.fi-btn.fi-size-xs:not(.fi-dropdown-panel *)) {
+        @apply my-0; /* -my-0.5 */
+    }
+
+    .fi-section
+        > .fi-section-header
+        > .fi-section-header-content
+        > .fi-section-header-after-ctn:has(.fi-btn.fi-size-md:not(.fi-dropdown-panel *)) {
+        @apply -my-1; /* -my-1.5 */
+    }
+
+    .fi-section
+        > .fi-section-header
+        > .fi-section-header-content
+        > .fi-section-header-after-ctn:has(.fi-btn.fi-size-lg:not(.fi-dropdown-panel *)) {
+        @apply -my-1.5; /* -my-2 */
+    }
+
+    .fi-section
+        > .fi-section-header
+        > .fi-section-header-content
+        > .fi-section-header-after-ctn:has(.fi-btn.fi-size-xl:not(.fi-dropdown-panel *)) {
+        @apply -my-2; /* -my-2.5 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 5. Modals, Slide-Overs & Notifications (`support`, `notifications`) */
+    /* ------------------------------------------------------------------ */
+
+    .fi-modal:not(.fi-modal-slide-over):not(.fi-width-screen)
+        > .fi-modal-window-ctn {
+        @apply p-2.5 sm:p-4; /* p-4 */
+    }
+
+    .fi-modal > .fi-modal-window-ctn > .fi-modal-window .fi-modal-header {
+        @apply px-4 pt-3.5 sm:pt-4; /* px-6 pt-6 */
+    }
+
+    .fi-modal.fi-modal-slide-over
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-header {
+        @apply gap-x-2.5 pt-3.5 sm:pt-4; /* gap-x-3 pt-5 */
+    }
+
+    .fi-modal.fi-modal-slide-over
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-close-btn {
+        @apply end-4 top-3.5 sm:top-4; /* end-6 top-5 */
+    }
+
+    .fi-modal:not(.fi-modal-slide-over)
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-close-btn {
+        @apply end-3 top-3 sm:end-3.5 sm:top-3.5; /* end-4 top-4 */
+    }
+
+    .fi-modal > .fi-modal-window-ctn > .fi-modal-window .fi-modal-description {
+        @apply mt-1; /* mt-2 */
+    }
+
+    .fi-modal > .fi-modal-window-ctn > .fi-modal-window .fi-modal-content {
+        @apply gap-y-2.5 py-3 sm:gap-y-3 sm:py-4; /* gap-y-4 py-6 */
+    }
+
+    .fi-modal:not(.fi-align-start)
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-content,
+    .fi-modal:not(.fi-align-start)
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer {
+        @apply px-4; /* px-6 */
+    }
+
+    .fi-modal:not(.fi-modal-has-sticky-header)
+        > .fi-modal-window-ctn
+        > .fi-modal-window:not(.fi-modal-window-has-icon)
+        .fi-modal-content,
+    .fi-modal:not(.fi-modal-has-sticky-header)
+        > .fi-modal-window-ctn
+        > .fi-modal-window:not(.fi-modal-window-has-icon)
+        .fi-modal-footer {
+        @apply px-4; /* px-6 */
+    }
+
+    .fi-modal.fi-modal-has-sticky-header
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-content,
+    .fi-modal.fi-modal-has-sticky-header
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer {
+        @apply px-4; /* px-6 */
+    }
+
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer.fi-align-center {
+        @apply px-4; /* px-6 */
+    }
+
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window.fi-align-start
+        .fi-modal-header,
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window.fi-align-left
+        .fi-modal-header {
+        @apply gap-x-3.5; /* gap-x-5 */
+    }
+
+    .fi-modal.fi-align-start:not(.fi-modal-has-sticky-header)
+        > .fi-modal-window-ctn
+        > .fi-modal-window-has-icon
+        .fi-modal-content,
+    .fi-modal.fi-align-start:not(.fi-modal-has-sticky-header)
+        > .fi-modal-window-ctn
+        > .fi-modal-window-has-icon
+        .fi-modal-footer:not(.fi-align-center) {
+        @apply ps-[4.375rem] pe-4; /* ps-[5.25rem] pe-6 */
+    }
+
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window.fi-align-center
+        .fi-modal-icon-ctn {
+        @apply mb-3; /* mb-5 */
+    }
+
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window.fi-align-center
+        .fi-modal-icon-bg {
+        @apply p-2; /* p-3 */
+    }
+
+    .fi-modal.fi-modal-has-sticky-header
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        > .fi-modal-header {
+        @apply pb-3 sm:pb-3.5; /* pb-6 */
+    }
+
+    .fi-modal.fi-modal-slide-over.fi-modal-has-sticky-header
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        > .fi-modal-header {
+        @apply pb-3 sm:pb-3.5; /* pb-5 */
+    }
+
+    .fi-modal.fi-modal-has-sticky-footer
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        > .fi-modal-footer {
+        @apply py-2.5 sm:py-3; /* py-5 */
+    }
+
+    .fi-modal:not(.fi-modal-has-sticky-footer)
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer {
+        @apply pb-3.5 sm:pb-4; /* pb-6 */
+    }
+
+    .fi-modal:not(.fi-modal-has-sticky-footer)
+        > .fi-modal-window-ctn
+        > .fi-modal-window:not(.fi-modal-window-has-content)
+        .fi-modal-footer {
+        @apply mt-3.5 sm:mt-4; /* mt-6 */
+    }
+
+    .fi-modal:not(.fi-modal-has-sticky-footer)
+        > .fi-modal-window-ctn
+        > .fi-modal-window:not(.fi-modal-window-has-content):not(
+            .fi-modal-window-has-footer
+        )
+        .fi-modal-header {
+        @apply pb-3.5 sm:pb-4; /* pb-6 */
+    }
+
+    .fi-modal
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer
+        .fi-modal-footer-actions {
+        @apply gap-2; /* gap-3 */
+    }
+
+    /* Database notifications modal: keep flush `p-0` after modal rules */
+    .fi-no-database.fi-modal
+        .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-content {
+        @apply gap-y-0 p-0;
+    }
+
+    .fi-no-database.fi-modal
+        .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-header
+        .fi-ac {
+        @apply mt-1.5; /* mt-2 */
+    }
+
+    .fi-no-database.fi-modal
+        .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-content
+        .fi-no-notifications-loading-ctn {
+        @apply p-4; /* p-6 */
+    }
+
+    .fi-no-database.fi-modal
+        .fi-modal-window-ctn
+        > .fi-modal-window
+        .fi-modal-footer {
+        @apply pt-3.5 sm:pt-4; /* pt-6 */
+    }
+
+    .fi-no {
+        @apply inset-3 gap-2 sm:inset-4; /* inset-4 gap-3 */
+    }
+
+    .fi-no-notification,
+    .fi-no-notification:not(.fi-inline) {
+        @apply gap-2 p-2.5 sm:p-3; /* gap-3 p-4 */
+    }
+
+    .fi-no-notification .fi-no-notification-main {
+        @apply gap-2; /* gap-3 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 6. Schemas: Layout, Tabs & Wizard (`schemas`)                      */
+    /* ------------------------------------------------------------------ */
+
+    .fi-sc-form,
+    .fi-sc-flex,
+    .fi-sc.fi-sc-has-gap {
+        @apply gap-3 sm:gap-4; /* gap-6 */
+    }
+
+    .fi-sc-form.fi-dense,
+    .fi-sc-flex.fi-dense,
+    .fi-sc.fi-sc-has-gap.fi-sc-dense {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-sc-actions {
+        @apply gap-1.5; /* gap-2 */
+    }
+
+    .fi-sc-actions .fi-sc-actions-label-ctn {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-sc-actions.fi-sticky .fi-ac {
+        @apply -mx-3 p-2.5 sm:p-3 md:bottom-3; /* -mx-4 p-4 md:bottom-4 */
+    }
+
+    .fi-sc-fused-group .fi-sc .fi-sc-component .fi-sc-actions {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-sc-section {
+        @apply gap-1.5; /* gap-2 */
+    }
+
+    .fi-sc-section .fi-sc-section-label-ctn {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-sc-tabs .fi-sc-tabs-header-overflow-open {
+        @apply px-1.5; /* px-2 */
+    }
+
+    .fi-sc-tabs .fi-sc-tabs-tab.fi-active {
+        @apply mt-3; /* mt-6 */
+    }
+
+    .fi-sc-tabs.fi-contained .fi-sc-tabs-tab.fi-active {
+        @apply mt-0 p-3 sm:p-4; /* mt-0 p-6 */
+    }
+
+    .fi-sc-tabs.fi-vertical .fi-sc-tabs-tab.fi-active {
+        @apply ms-3 mt-0 sm:ms-4; /* ms-6 mt-0 */
+    }
+
+    .fi-sc-wizard
+        .fi-sc-wizard-header
+        .fi-sc-wizard-header-step
+        .fi-sc-wizard-header-step-btn {
+        @apply gap-x-2.5 px-3 py-2 sm:gap-x-3 sm:px-4 sm:py-2.5; /* gap-x-4 px-6 py-4 */
+    }
+
+    .fi-sc-wizard
+        .fi-sc-wizard-header
+        .fi-sc-wizard-header-step
+        .fi-sc-wizard-header-step-btn
+        .fi-sc-wizard-header-step-icon-ctn {
+        @apply size-7 sm:size-8; /* size-10 */
+    }
+
+    .fi-sc-wizard:not(.fi-sc-wizard-header-hidden)
+        .fi-sc-wizard-step.fi-active {
+        @apply mt-3; /* mt-6 */
+    }
+
+    .fi-sc-wizard.fi-contained .fi-sc-wizard-step.fi-active {
+        @apply mt-0 p-3 sm:p-4; /* mt-0 p-6 */
+    }
+
+    .fi-sc-wizard .fi-sc-wizard-footer {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-sc-wizard.fi-contained .fi-sc-wizard-footer {
+        @apply px-3 pb-3 sm:px-4 sm:pb-4; /* px-6 pb-6 */
+    }
+
+    .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-footer {
+        @apply mt-3 sm:mt-4; /* mt-6 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 7. Form Controls, Fields, Repeaters & Editors (`support`, `forms`) */
+    /* ------------------------------------------------------------------ */
+
+    input.fi-input {
+        @apply px-2.5 py-1; /* px-3 py-1.5 (keeps leading-6 -> 32px height) */
+    }
+
+    select.fi-select-input {
+        @apply min-h-8 py-1 ps-2.5 pe-7; /* py-1.5 ps-3 pe-8 */
+    }
+
+    .fi-select-input div[x-ref='select'] {
+        @apply min-h-8; /* min-h-9 */
+    }
+
+    .fi-select-input .fi-select-input-btn {
+        @apply min-h-8 py-1 ps-2.5 pe-7; /* min-h-9 py-1.5 ps-3 pe-8 */
+    }
+
+    .fi-select-input
+        .fi-select-input-ctn-multiple
+        .fi-select-input-value-ctn {
+        @apply min-h-8 py-1 ps-2.5 pe-7; /* min-h-9 py-1.5 ps-3 pe-8 */
+    }
+
+    .fi-select-input .fi-select-input-value-badges-ctn {
+        @apply gap-1; /* gap-1.5 */
+    }
+
+    .fi-select-input .fi-select-input-value-remove-btn {
+        @apply end-7; /* end-8 */
+    }
+
+    .fi-select-input .fi-select-input-ctn-clearable .fi-select-input-btn {
+        @apply pe-12; /* pe-14 */
+    }
+
+    .fi-select-input
+        .fi-select-input-ctn-clearable
+        .fi-select-input-btn:disabled {
+        @apply pe-7; /* pe-8 */
+    }
+
+    .fi-select-input .fi-select-input-message,
+    .fi-select-input .fi-select-input-max-items-message {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-prefix {
+        @apply gap-x-2 ps-2.5; /* gap-x-3 ps-3 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-prefix:not(.fi-inline) {
+        @apply ps-2.5 pe-2.5; /* ps-3 pe-3 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-content-ctn.fi-input-wrp-content-ctn-ps,
+    .fi-input-wrp
+        > :not(
+            .fi-input-wrp-prefix,
+            .fi-input-wrp-suffix
+        ).fi-input-wrp-content-ctn-ps {
+        @apply ps-2.5; /* ps-3 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-suffix {
+        @apply gap-x-2 pe-2.5; /* gap-x-3 pe-3 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-suffix:not(.fi-inline) {
+        @apply ps-2.5; /* ps-3 */
+    }
+
+    .fi-input-wrp .fi-input-wrp-actions {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-one-time-code-input-ctn {
+        @apply gap-1.5; /* gap-2 */
+    }
+
+    .fi-one-time-code-input-ctn > .fi-one-time-code-input-digit {
+        @apply h-9 w-8 sm:h-10 sm:w-9; /* h-11 w-10 */
+    }
+
+    .fi-fo-field,
+    .fi-fo-field .fi-fo-field-label-col,
+    .fi-fo-field .fi-fo-field-content-col {
+        @apply gap-y-1 sm:gap-y-1.5; /* gap-y-2 */
+    }
+
+    .fi-fo-field .fi-fo-field-label-ctn,
+    .fi-fo-field .fi-fo-field-label,
+    .fi-fo-field .fi-fo-field-content-ctn {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-field.fi-fo-field-has-inline-label {
+        @apply sm:gap-x-3; /* sm:gap-x-4 */
+    }
+
+    :is(
+            .fi-fo-select-wrp,
+            .fi-fo-tags-input-wrp,
+            .fi-fo-textarea-wrp,
+            .fi-fo-toggle-buttons-wrp,
+            .fi-fo-key-value-wrp
+        ).fi-fo-field-has-inline-label
+        .fi-fo-field-label-col {
+        @apply sm:pt-1; /* sm:pt-1.5 */
+    }
+
+    .fi-fo-textarea textarea {
+        @apply px-2.5 py-1; /* px-3 py-1.5 */
+    }
+
+    .fi-fo-color-picker .fi-fo-color-picker-preview {
+        @apply me-2.5 size-4; /* me-3 size-5 */
+    }
+
+    .fi-fo-date-time-picker .fi-fo-date-time-picker-display-text-input {
+        @apply px-2.5 py-1; /* px-3 py-1.5 */
+    }
+
+    .fi-fo-date-time-picker .fi-fo-date-time-picker-panel {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-fo-date-time-picker
+        .fi-fo-date-time-picker-panel
+        .fi-fo-date-time-picker-panel-header {
+        @apply mb-2 gap-x-2; /* mb-3 gap-x-3 */
+    }
+
+    .fi-fo-date-time-picker .fi-fo-date-time-picker-calendar-header {
+        @apply mb-1.5 gap-0.5; /* mb-2 gap-1 */
+    }
+
+    .fi-fo-date-time-picker .fi-fo-date-time-picker-calendar,
+    .fi-fo-date-time-picker
+        .fi-fo-date-time-picker-calendar
+        .fi-fo-date-time-picker-calendar-week {
+        @apply gap-0.5; /* gap-1 */
+    }
+
+    .fi-fo-date-time-picker
+        .fi-fo-date-time-picker-calendar
+        .fi-fo-date-time-picker-calendar-day {
+        @apply leading-7; /* leading-loose */
+    }
+
+    .fi-fo-date-time-picker
+        .fi-fo-date-time-picker-calendar
+        + .fi-fo-date-time-picker-time-inputs {
+        @apply mt-2; /* mt-3 */
+    }
+
+    .fi-fo-tags-input .fi-fo-tags-input-tags-ctn {
+        @apply gap-1 p-1.5; /* gap-1.5 p-2 */
+    }
+
+    .fi-fo-checkbox-list .fi-fo-checkbox-list-search-input-wrp {
+        @apply mb-2.5; /* mb-4 */
+    }
+
+    .fi-fo-checkbox-list .fi-fo-checkbox-list-actions {
+        @apply mb-1.5; /* mb-2 */
+    }
+
+    .fi-fo-checkbox-list .fi-fo-checkbox-list-options,
+    .fi-fo-radio,
+    .fi-fo-slider {
+        @apply gap-2; /* gap-4 */
+    }
+
+    .fi-fo-checkbox-list
+        .fi-fo-checkbox-list-options.fi-grid-direction-col,
+    .fi-fo-radio:not(.fi-inline).fi-grid-direction-col {
+        @apply -mt-2; /* -mt-4 */
+    }
+
+    .fi-fo-checkbox-list
+        .fi-fo-checkbox-list-options.fi-grid-direction-col
+        .fi-fo-checkbox-list-option-ctn,
+    .fi-fo-radio:not(.fi-inline).fi-grid-direction-col
+        > .fi-fo-radio-label {
+        @apply pt-2; /* pt-4 */
+    }
+
+    .fi-fo-checkbox-list .fi-fo-checkbox-list-option,
+    .fi-fo-radio > .fi-fo-radio-label {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-toggle-buttons:not(.fi-btn-group) {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-fo-toggle-buttons:not(.fi-btn-group):not(
+            .fi-inline
+        ).fi-grid-direction-col {
+        @apply -mt-2; /* -mt-3 */
+    }
+
+    .fi-fo-toggle-buttons:not(.fi-btn-group):not(
+            .fi-inline
+        ).fi-grid-direction-col
+        .fi-fo-toggle-buttons-btn-ctn {
+        @apply pt-2; /* pt-3 */
+    }
+
+    .fi-fo-modal-table-select:not(.fi-fo-modal-table-select-multiple) {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-modal-table-select.fi-fo-modal-table-select-multiple {
+        @apply gap-1.5; /* gap-2 */
+    }
+
+    .fi-fo-modal-table-select.fi-fo-modal-table-select-multiple
+        .fi-fo-modal-table-select-badges-ctn {
+        @apply gap-1; /* gap-1.5 */
+    }
+
+    .fi-fo-repeater,
+    .fi-fo-simple-repeater,
+    .fi-fo-builder {
+        @apply gap-y-2.5 sm:gap-y-3; /* gap-y-4 */
+    }
+
+    .fi-fo-repeater .fi-fo-repeater-actions,
+    .fi-fo-builder .fi-fo-builder-actions {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-repeater .fi-fo-repeater-items,
+    .fi-fo-simple-repeater .fi-fo-simple-repeater-items {
+        @apply gap-2.5 sm:gap-3; /* gap-4 */
+    }
+
+    .fi-fo-simple-repeater .fi-fo-simple-repeater-item {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-builder .fi-fo-builder-items > * + * {
+        @apply mt-2.5 sm:mt-3; /* mt-4 */
+    }
+
+    .fi-fo-repeater .fi-fo-repeater-item-header,
+    .fi-fo-builder .fi-fo-builder-item-header {
+        @apply gap-x-2 px-3 py-1.5 sm:py-2; /* gap-x-3 px-4 py-3 */
+    }
+
+    .fi-fo-repeater .fi-fo-repeater-item-header-start-actions,
+    .fi-fo-repeater .fi-fo-repeater-item-header-end-actions,
+    .fi-fo-builder .fi-fo-builder-item-header-start-actions,
+    .fi-fo-builder .fi-fo-builder-item-header-end-actions {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-fo-repeater .fi-fo-repeater-item-content,
+    .fi-fo-builder
+        .fi-fo-builder-item-content:not(
+            .fi-fo-builder-item-content-has-preview
+        ) {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-fo-builder
+        .fi-fo-builder-block-picker
+        .fi-fo-builder-block-picker-group:not(:last-child) {
+        @apply mb-1.5; /* mb-2 */
+    }
+
+    .fi-fo-builder
+        .fi-fo-builder-block-picker
+        .fi-fo-builder-block-picker-group-label {
+        @apply px-2 py-1; /* px-2 py-1.5 */
+    }
+
+    /* Table Repeater (preserves @container and fallback breakpoints) */
+    .fi-fo-table-repeater {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-fo-table-repeater > table > thead > tr > th {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-fo-table-repeater > table > tbody > tr {
+        @apply gap-3 p-3; /* gap-6 p-6 on mobile */
+    }
+
+    .fi-fo-table-repeater > table .fi-fo-table-repeater-actions {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    @supports (container-type: inline-size) {
+        .fi-fo-table-repeater > table > tbody > tr {
+            @apply @xl:p-0;
+        }
+
+        .fi-fo-table-repeater:not(.fi-compact) > table > tbody > tr > td {
+            @apply @xl:px-2.5 @xl:py-1.5; /* @xl:px-3 @xl:py-2 */
+        }
+
+        .fi-fo-table-repeater.fi-compact .fi-fo-table-repeater-actions {
+            @apply @xl:px-2.5 @xl:py-1.5; /* @xl:px-3 @xl:py-2 */
+        }
+    }
+
+    @supports not (container-type: inline-size) {
+        .fi-fo-table-repeater > table > tbody > tr {
+            @apply lg:p-0;
+        }
+
+        .fi-fo-table-repeater:not(.fi-compact) > table > tbody > tr > td {
+            @apply lg:px-2.5 lg:py-1.5; /* lg:px-3 lg:py-2 */
+        }
+
+        .fi-fo-table-repeater.fi-compact .fi-fo-table-repeater-actions {
+            @apply lg:px-2.5 lg:py-1.5; /* lg:px-3 lg:py-2 */
+        }
+    }
+
+    /* Key-Value */
+    .fi-fo-key-value .fi-fo-key-value-table > thead > tr > th {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-fo-key-value .fi-fo-key-value-table > tbody > tr > td.fi-has-action {
+        @apply px-2 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-fo-key-value .fi-fo-key-value-add-action-ctn {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    /* Rich Editor */
+    .fi-fo-rich-editor .fi-fo-rich-editor-toolbar {
+        @apply gap-x-2 px-2 py-1.5; /* gap-x-3 px-2.5 py-2 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-tool,
+    .fi-fo-rich-editor .fi-fo-rich-editor-dropdown-tool-trigger,
+    .fi-fo-rich-editor .fi-fo-rich-editor-dropdown-tool-option {
+        @apply h-7 min-w-7; /* h-8 min-w-8 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-content {
+        @apply px-3 py-2 sm:px-4; /* px-5 py-3 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-uploading-file-message,
+    .fi-fo-rich-editor .fi-fo-rich-editor-file-validation-message {
+        @apply gap-x-2 px-3 py-1 sm:px-4; /* gap-x-3 px-5 py-1.5 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-panel-header,
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-block-header {
+        @apply gap-2 px-3 py-2; /* gap-3 px-4 py-3 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-merge-tags-list,
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-blocks-list,
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-block-preview,
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-blocks-no-results {
+        @apply px-3 py-2; /* px-4 py-3 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-blocks-group-header {
+        @apply px-3 py-1.5; /* px-4 py-2 */
+    }
+
+    .fi-fo-rich-editor
+        .fi-fo-rich-editor-custom-blocks-grid
+        > .fi-fo-rich-editor-custom-block-btn {
+        @apply min-h-16 gap-1.5 p-2; /* min-h-20 gap-2 p-3 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-blocks-search {
+        @apply px-3; /* px-4 */
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-custom-blocks-search-input {
+        @apply py-1.5; /* py-2.5 */
+    }
+
+    /* Markdown Editor */
+    .fi-fo-markdown-editor.fi-disabled {
+        @apply px-2.5 py-2; /* px-3 py-3 */
+    }
+
+    .fi-fo-markdown-editor .EasyMDEContainer .editor-toolbar {
+        @apply px-2 py-1.5; /* px-2.5 py-2 */
+    }
+
+    .fi-fo-markdown-editor .EasyMDEContainer .editor-toolbar button {
+        @apply size-7; /* size-8 */
+    }
+
+    .fi-fo-markdown-editor .EasyMDEContainer .CodeMirror {
+        @apply px-3! py-0!; /* px-4! py-0! */
+    }
+
+    .fi-fo-markdown-editor .EasyMDEContainer .CodeMirror-lines {
+        @apply py-2!; /* py-3! */
+    }
+
+    /* Code Editor */
+    .fi-fo-code-editor .cm-editor .cm-gutters,
+    .fi-fo-code-editor .cm-editor .cm-scroller {
+        @apply min-h-36!; /* min-h-48! */
+    }
+
+    /* File Upload & Image Editor */
+    .fi-fo-file-upload {
+        @apply gap-y-1.5; /* gap-y-2 */
+    }
+
+    .fi-fo-file-upload .filepond--drop-label {
+        @apply p-2!; /* p-3! */
+    }
+
+    .fi-fo-file-upload .fi-fo-file-upload-editor {
+        @apply p-2 sm:p-6 md:p-10; /* p-2 sm:p-10 md:p-20 */
+    }
+
+    .fi-fo-file-upload
+        .fi-fo-file-upload-editor
+        .fi-fo-file-upload-editor-image-ctn {
+        @apply m-2.5 sm:m-3; /* m-4 */
+    }
+
+    .fi-fo-file-upload
+        .fi-fo-file-upload-editor
+        .fi-fo-file-upload-editor-control-panel
+        .fi-fo-file-upload-editor-control-panel-main {
+        @apply space-y-4 p-3; /* space-y-6 p-4 */
+    }
+
+    .fi-fo-file-upload
+        .fi-fo-file-upload-editor
+        .fi-fo-file-upload-editor-control-panel
+        .fi-fo-file-upload-editor-control-panel-group {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-fo-file-upload
+        .fi-fo-file-upload-editor
+        .fi-fo-file-upload-editor-control-panel
+        .fi-fo-file-upload-editor-control-panel-footer {
+        @apply gap-2 px-3 py-2; /* gap-3 px-4 py-3 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 8. Infolists (`infolists`)                                         */
+    /* ------------------------------------------------------------------ */
+
+    .fi-in-entry,
+    .fi-in-entry .fi-in-entry-label-col,
+    .fi-in-entry .fi-in-entry-content-col {
+        @apply gap-y-1 sm:gap-y-1.5; /* gap-y-2 */
+    }
+
+    .fi-in-entry.fi-in-entry-has-inline-label {
+        @apply sm:gap-x-3; /* sm:gap-x-4 */
+    }
+
+    .fi-in-entry .fi-in-entry-label-ctn,
+    .fi-in-entry .fi-in-entry-content-ctn {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-in-text.fi-in-text-affixed,
+    .fi-in-text .fi-in-text-affix {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-in-code .phiki {
+        @apply px-2.5 py-2 sm:px-3; /* px-4 py-3 */
+    }
+
+    .fi-in-key-value thead th {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-in-key-value tbody th,
+    .fi-in-key-value tbody td {
+        @apply px-2.5 py-1; /* px-3 py-1.5 */
+    }
+
+    .fi-in-key-value tbody th.fi-in-placeholder,
+    .fi-in-key-value tbody td.fi-in-placeholder {
+        @apply py-1.5; /* py-2 */
+    }
+
+    ul.fi-in-repeatable {
+        @apply gap-2.5 sm:gap-3; /* gap-4 */
+    }
+
+    .fi-in-repeatable.fi-contained > .fi-in-repeatable-item {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-in-table-repeatable {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-in-table-repeatable > table > thead > tr > th {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    .fi-in-table-repeatable > table > tbody > tr {
+        @apply gap-3 p-3; /* gap-6 p-6 */
+    }
+
+    @supports (container-type: inline-size) {
+        .fi-in-table-repeatable > table > tbody > tr {
+            @apply @xl:p-0;
+        }
+
+        .fi-in-table-repeatable > table > tbody > tr > td {
+            @apply @xl:px-2.5 @xl:py-1.5; /* @xl:px-3 @xl:py-2 */
+        }
+    }
+
+    @supports not (container-type: inline-size) {
+        .fi-in-table-repeatable > table > tbody > tr {
+            @apply lg:p-0;
+        }
+
+        .fi-in-table-repeatable > table > tbody > tr > td {
+            @apply lg:px-2.5 lg:py-1.5; /* lg:px-3 lg:py-2 */
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 9. Tables (`tables`)                                               */
+    /* ------------------------------------------------------------------ */
+
+    /* Container, Header, Toolbar, Filters, Indicators & Pagination */
+    .fi-ta-ctn .fi-ta-header {
+        @apply gap-2 px-3 py-2 sm:px-4 sm:py-2.5; /* gap-3 p-4 sm:px-6 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header
+        .fi-ta-actions:has(.fi-btn.fi-size-xs:not(.fi-dropdown-panel *)) {
+        @apply sm:my-0; /* sm:-my-0.5 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header
+        .fi-ta-actions:has(.fi-btn.fi-size-md:not(.fi-dropdown-panel *)) {
+        @apply sm:-my-1; /* sm:-my-1.5 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header
+        .fi-ta-actions:has(.fi-btn.fi-size-lg:not(.fi-dropdown-panel *)) {
+        @apply sm:-my-1.5; /* sm:-my-2 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header
+        .fi-ta-actions:has(.fi-btn.fi-size-xl:not(.fi-dropdown-panel *)) {
+        @apply sm:-my-2; /* sm:-my-2.5 */
+    }
+
+    .fi-ta-ctn .fi-ta-header-toolbar {
+        @apply gap-2 px-3 py-1.5 sm:gap-3 sm:px-4 sm:py-2; /* gap-4 px-4 py-3 sm:px-6 */
+    }
+
+    .fi-ta-ctn .fi-ta-header-toolbar > * {
+        @apply min-h-8 gap-x-2 sm:gap-x-3; /* min-h-9 gap-x-4 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header-toolbar
+        .fi-ta-grouping-settings
+        .fi-dropdown
+        .fi-ta-grouping-settings-fields {
+        @apply gap-y-3 p-3 sm:gap-y-4 sm:p-4; /* gap-y-6 p-6 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-header-toolbar
+        .fi-ta-grouping-settings
+        > .fi-ta-grouping-settings-fields {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-ta-ctn .fi-ta-header-toolbar .fi-ta-filters-dropdown .fi-ta-filters,
+    .fi-ta-ctn
+        .fi-ta-header-toolbar
+        .fi-ta-col-manager-dropdown
+        .fi-ta-col-manager {
+        @apply p-3 sm:p-4; /* p-6 */
+    }
+
+    .fi-ta-ctn .fi-ta-filters {
+        @apply gap-y-3; /* gap-y-4 */
+    }
+
+    .fi-ta-ctn .fi-ta-filters.fi-ta-filters-below-content {
+        @apply p-3 sm:px-4; /* p-4 sm:px-6 */
+    }
+
+    .fi-ta-ctn .fi-ta-filters .fi-ta-filters-actions-ctn {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-ta-ctn .fi-ta-filters-above-content-ctn {
+        @apply px-3 py-2.5 sm:px-4 sm:py-3; /* px-4 py-4 sm:px-6 */
+    }
+
+    .fi-ta-ctn .fi-ta-filters-before-content-ctn .fi-ta-filters,
+    .fi-ta-ctn .fi-ta-filters-after-content-ctn .fi-ta-filters {
+        @apply p-3 sm:p-4 lg:py-3; /* p-6 lg:py-4 */
+    }
+
+    .fi-ta-ctn .fi-ta-reorder-indicator,
+    .fi-ta-ctn .fi-ta-filter-indicators {
+        @apply gap-x-2 px-3 py-1 sm:px-4; /* gap-x-3 px-3 py-1.5 sm:px-6 */
+    }
+
+    .fi-ta-ctn .fi-ta-filter-indicators > :nth-child(1) {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-ta-ctn
+        .fi-ta-filter-indicators
+        > :nth-child(1)
+        .fi-ta-filter-indicators-badges-ctn {
+        @apply gap-1; /* gap-1.5 */
+    }
+
+    .fi-ta-ctn .fi-ta-selection-indicator {
+        @apply px-3 py-1.5 sm:px-4 sm:py-1; /* px-3 py-2 sm:px-6 sm:py-1.5 */
+    }
+
+    .fi-ta-ctn .fi-ta-selection-indicator > *,
+    .fi-ta-ctn
+        .fi-ta-selection-indicator
+        .fi-ta-selection-indicator-actions-ctn {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-ta-ctn .fi-pagination {
+        @apply px-3 py-2 sm:px-4; /* px-3 py-3 sm:px-6 */
+    }
+
+    /* Header Cells, Cells, Columns & Summaries */
+    .fi-ta-header-cell {
+        @apply px-2.5 py-2 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* px-3 py-3.5 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-header-cell .fi-ta-header-cell-sort-btn {
+        @apply gap-x-0.5; /* gap-x-1 */
+    }
+
+    .fi-ta-header-group-cell {
+        @apply px-2.5 py-1.5 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* px-3 py-2 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-cell {
+        @apply sm:first:ps-2 sm:last:pe-2; /* sm:first:ps-3 sm:last:pe-3 */
+    }
+
+    .fi-ta-cell:has(.fi-ta-reorder-handle),
+    .fi-ta-cell.fi-ta-group-selection-cell {
+        @apply px-2.5 first-of-type:ps-3 last-of-type:pe-3 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* px-3 first-of-type:ps-4 last-of-type:pe-4 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-cell:has(.fi-ta-actions),
+    .fi-ta-cell:has(.fi-ta-record-checkbox),
+    .fi-ta-cell.fi-ta-selection-cell {
+        @apply px-2.5 py-2 first-of-type:ps-3 last-of-type:pe-3 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* px-3 py-4 ... */
+    }
+
+    .fi-ta-cell .fi-ta-state-placeholder {
+        @apply px-2.5 py-2; /* px-3 py-4 */
+    }
+
+    .fi-ta-cell.fi-ta-summary-row-heading-cell {
+        @apply px-2.5 py-2 sm:first:ps-4 sm:last:pe-4; /* px-3 py-4 sm:first:ps-6 sm:last:pe-6 */
+    }
+
+    .fi-ta-cell.fi-ta-summary-header-cell {
+        @apply px-2.5 py-1.5 sm:first:ps-4; /* px-3 py-2 sm:first:ps-6 */
+    }
+
+    .fi-ta-cell.fi-ta-individual-search-cell {
+        @apply px-2.5 py-1.5; /* px-3 py-2 */
+    }
+
+    :is(
+            .fi-ta-text,
+            .fi-ta-checkbox,
+            .fi-ta-color,
+            .fi-ta-icon,
+            .fi-ta-image,
+            .fi-ta-select,
+            .fi-ta-text-input,
+            .fi-ta-toggle
+        ):not(.fi-inline) {
+        @apply px-2.5 py-2; /* px-3 py-4 */
+    }
+
+    .fi-ta-table-stacked-on-mobile
+        :is(
+            .fi-ta-text,
+            .fi-ta-checkbox,
+            .fi-ta-color,
+            .fi-ta-icon,
+            .fi-ta-image,
+            .fi-ta-select,
+            .fi-ta-text-input,
+            .fi-ta-toggle
+        ) {
+        @apply p-0 sm:px-2.5 sm:py-2; /* p-0 sm:px-3 sm:py-4 */
+    }
+
+    :is(
+            .fi-ta-icon-count-summary,
+            .fi-ta-range-summary,
+            .fi-ta-text-summary,
+            .fi-ta-values-summary
+        ) {
+        @apply px-2.5 py-2; /* px-3 py-4 */
+    }
+
+    .fi-ta-table-stacked-on-mobile
+        :is(
+            .fi-ta-icon-count-summary,
+            .fi-ta-range-summary,
+            .fi-ta-text-summary,
+            .fi-ta-values-summary
+        ) {
+        @apply px-0 py-1.5 sm:px-2.5 sm:py-2; /* px-0 py-2 sm:px-3 sm:py-4 */
+    }
+
+    .fi-ta-row .fi-ta-group-header-cell {
+        @apply px-2.5 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* px-3 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-group-header {
+        @apply gap-x-2 py-1.5; /* gap-x-3 py-2 */
+    }
+
+    /* Stacked-on-Mobile Table */
+    .fi-ta-table.fi-ta-table-stacked-on-mobile > tbody > tr {
+        @apply py-1.5 sm:py-0; /* py-2 sm:py-0 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr.fi-ta-group-header-row
+        > .fi-ta-group-selection-cell {
+        @apply px-3 sm:px-2.5; /* px-4 sm:px-3 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-selection-cell {
+        @apply end-3 pe-3 sm:px-2.5 sm:py-2 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* end-4 pe-4 sm:px-3 sm:py-4 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell) {
+        @apply px-3 sm:px-0; /* px-4 sm:px-0 */
+
+        @variant sm {
+            &:first-child {
+                @apply ps-2; /* ps-3 */
+            }
+
+            &:last-child {
+                @apply pe-2; /* pe-3 */
+            }
+        }
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell).fi-ta-summary-row-heading-cell {
+        @apply pb-0 sm:px-2.5 sm:py-2 sm:first:ps-4 sm:last:pe-4; /* pb-0 sm:px-3 sm:py-4 sm:first:ps-6 sm:last:pe-6 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell).fi-ta-summary-header-cell {
+        @apply sm:px-2.5 sm:first:ps-4; /* sm:px-3 sm:first:ps-6 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell).fi-ta-individual-search-cell {
+        @apply sm:px-2.5; /* sm:px-3 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell).fi-ta-group-selection-cell,
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell):has(.fi-ta-reorder-handle) {
+        @apply sm:px-2.5 sm:first-of-type:ps-4 sm:last-of-type:pe-4; /* sm:px-3 sm:first-of-type:ps-6 sm:last-of-type:pe-6 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell)
+        > .fi-ta-cell-label,
+    .fi-ta-search-field > .fi-ta-cell-label {
+        @apply pt-1 pb-0.5; /* pt-2 pb-1 */
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell):has(.fi-ta-actions) {
+        @apply py-1.5 sm:px-2.5 sm:py-2; /* py-2 sm:px-3 sm:py-4 */
+
+        @variant sm {
+            &:first-of-type {
+                @apply ps-4; /* ps-6 */
+            }
+
+            &:last-of-type {
+                @apply pe-4; /* pe-6 */
+            }
+        }
+    }
+
+    .fi-ta-table.fi-ta-table-stacked-on-mobile
+        > tbody
+        > tr
+        > .fi-ta-cell:not(.fi-ta-selection-cell):has(.fi-ta-actions)
+        > .fi-ta-actions {
+        @apply gap-x-2 gap-y-1.5 sm:gap-2; /* gap-x-3 gap-y-2 sm:gap-3 */
+    }
+
+    .fi-ta-summary-row-heading-fallback {
+        @apply min-h-8 px-2.5 pt-2; /* min-h-9 px-3 pt-4 */
+    }
+
+    .fi-ta-table-stacked-header-row .fi-ta-table-stacked-header-cell {
+        @apply gap-2.5 px-3 py-2; /* gap-4 px-4 py-3 */
+    }
+
+    .fi-ta-table-stacked-header-row
+        .fi-ta-table-stacked-header-cell
+        .fi-ta-table-stacked-sorting {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    /* Card, Grid, Split & Stack Table Layouts */
+    .fi-ta-content-ctn .fi-ta-content-header {
+        @apply gap-2.5 gap-x-4 px-3 sm:px-4; /* gap-4 gap-x-6 px-4 sm:px-6 */
+    }
+
+    .fi-ta-content-ctn .fi-ta-content-header .fi-ta-page-checkbox {
+        @apply my-2.5; /* my-4 */
+    }
+
+    .fi-ta-content-ctn .fi-ta-content-header .fi-ta-sorting-settings {
+        @apply gap-x-2 py-2; /* gap-x-3 py-3 */
+    }
+
+    .fi-ta-content-ctn .fi-ta-content.fi-ta-content-grid {
+        @apply gap-3 p-3 sm:px-4; /* gap-4 p-4 sm:px-6 */
+    }
+
+    .fi-ta-content-ctn .fi-ta-content.fi-ta-content-grid .fi-ta-group-header {
+        @apply -mx-3 sm:-mx-4; /* -mx-4 sm:-mx-6 */
+        width: calc(100% + 1.5rem);
+
+        @variant sm {
+            width: calc(100% + 2rem);
+        }
+    }
+
+    .fi-ta-content-ctn .fi-ta-content .fi-ta-group-header {
+        @apply px-1 sm:px-2.5; /* px-1 sm:px-3 */
+    }
+
+    .fi-ta-content-ctn .fi-ta-content .fi-ta-group-header .fi-ta-group-checkbox {
+        @apply mx-2.5; /* mx-3 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record
+        .fi-ta-record-checkbox {
+        @apply mx-2.5 my-2.5; /* mx-3 my-4 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record
+        .fi-ta-reorder-handle,
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record
+        .fi-ta-record-collapse-btn {
+        @apply my-1.5; /* my-2 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record
+        .fi-ta-record-content-ctn {
+        @apply gap-y-2 py-2.5 sm:py-3; /* gap-y-3 py-4 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record
+        .fi-ta-record-content-ctn
+        .fi-ta-record-content.fi-collapsible {
+        @apply mt-2; /* mt-3 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record:not(.fi-ta-record-with-content-prefix)
+        .fi-ta-record-content,
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record:not(.fi-ta-record-with-content-prefix)
+        .fi-ta-actions {
+        @apply ps-3; /* ps-4 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record:not(.fi-ta-record-with-content-suffix)
+        .fi-ta-record-content,
+    .fi-ta-content-ctn
+        .fi-ta-content
+        .fi-ta-record:not(.fi-ta-record-with-content-suffix)
+        .fi-ta-actions {
+        @apply pe-3; /* pe-4 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record:not(.fi-ta-record-with-content-prefix)
+        .fi-ta-record-content,
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record:not(.fi-ta-record-with-content-prefix)
+        .fi-ta-actions {
+        @apply sm:ps-4; /* sm:ps-6 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record:not(.fi-ta-record-with-content-suffix)
+        .fi-ta-record-content,
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record:not(.fi-ta-record-with-content-suffix)
+        .fi-ta-actions {
+        @apply sm:pe-4; /* sm:pe-6 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record.fi-ta-record-with-content-prefix {
+        @apply sm:ps-2; /* sm:ps-3 */
+    }
+
+    .fi-ta-content-ctn
+        .fi-ta-content:not(.fi-ta-content-grid)
+        .fi-ta-record.fi-ta-record-with-content-suffix {
+        @apply sm:pe-2; /* sm:pe-3 */
+    }
+
+    .fi-ta-actions {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-ta-panel {
+        @apply p-2.5 sm:p-3; /* p-4 */
+    }
+
+    .fi-ta-grid.fi-gap-lg {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-ta-grid.sm\:fi-gap-lg {
+        @apply sm:gap-2; /* sm:gap-3 */
+    }
+
+    .fi-ta-grid.md\:fi-gap-lg {
+        @apply md:gap-2; /* md:gap-3 */
+    }
+
+    .fi-ta-grid.lg\:fi-gap-lg {
+        @apply lg:gap-2; /* lg:gap-3 */
+    }
+
+    .fi-ta-grid.xl\:fi-gap-lg {
+        @apply xl:gap-2; /* xl:gap-3 */
+    }
+
+    .fi-ta-grid.\32xl\:fi-gap-lg {
+        @apply 2xl:gap-2; /* 2xl:gap-3 */
+    }
+
+    .fi-ta-stack.fi-gap-lg {
+        @apply space-y-2; /* space-y-3 */
+    }
+
+    .fi-ta-split.default\:fi-ta-split {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-ta-split.sm\:fi-ta-split {
+        @apply sm:gap-2; /* sm:gap-3 */
+    }
+
+    .fi-ta-split.md\:fi-ta-split {
+        @apply md:gap-2; /* md:gap-3 */
+    }
+
+    .fi-ta-split.lg\:fi-ta-split {
+        @apply lg:gap-2; /* lg:gap-3 */
+    }
+
+    .fi-ta-split.xl\:fi-ta-split {
+        @apply xl:gap-2; /* xl:gap-3 */
+    }
+
+    .fi-ta-split.\32xl\:fi-ta-split {
+        @apply 2xl:gap-2; /* 2xl:gap-3 */
+    }
+
+    /* Column Manager & Table Empty State */
+    .fi-ta-col-manager {
+        @apply gap-2.5 sm:gap-3; /* gap-4 */
+    }
+
+    .fi-ta-col-manager .fi-ta-col-manager-items {
+        @apply -mt-3 gap-x-3; /* -mt-6 gap-x-6 */
+    }
+
+    .fi-ta-col-manager .fi-ta-col-manager-item {
+        @apply gap-2 pt-3; /* gap-3 pt-6 */
+    }
+
+    .fi-ta-col-manager .fi-ta-col-manager-item .fi-ta-col-manager-label {
+        @apply gap-x-2; /* gap-x-3 */
+    }
+
+    .fi-ta-col-manager .fi-ta-col-manager-group .fi-ta-col-manager-group-items {
+        @apply ps-6; /* ps-8 */
+    }
+
+    .fi-ta-col-manager .fi-ta-col-manager-actions-ctn {
+        @apply gap-2; /* gap-3 */
+    }
+
+    .fi-ta-empty-state {
+        @apply px-4 py-6 sm:py-8; /* px-6 py-12 */
+    }
+
+    .fi-ta-empty-state .fi-ta-empty-state-icon-bg {
+        @apply mb-2.5 p-2; /* mb-4 p-3 */
+    }
+
+    .fi-ta-empty-state .fi-ta-actions {
+        @apply mt-4; /* mt-6 */
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* 10. Widgets (`widgets`)                                            */
+    /* ------------------------------------------------------------------ */
+
+    .fi-wi {
+        @apply gap-3 sm:gap-4; /* gap-6 */
+    }
+
+    .fi-wi-stats-overview-stat {
+        @apply p-3 sm:p-4; /* p-6 */
+    }
+
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-content {
+        @apply gap-y-1; /* gap-y-2 */
+    }
+
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value,
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-placeholder {
+        @apply text-2xl; /* text-3xl */
+    }
+
+    .fi-wi-chart
+        .fi-wi-chart-filter.fi-dropdown
+        .fi-wi-chart-filter-content {
+        @apply gap-y-3 p-3 sm:p-4; /* gap-y-4 p-6 */
+    }
+
+    .fi-wi-chart
+        .fi-wi-chart-filter.fi-dropdown
+        .fi-wi-chart-filter-content-actions-ctn {
+        @apply gap-2; /* gap-3 */
+    }
+}
