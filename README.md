@@ -1,6 +1,6 @@
 # Filament Compact Theme
 
-Pre-compiled compact theme and panel defaults (`sidebarWidth: 15rem`, `collapsedSidebarWidth: 3.5rem`) for **Filament v5**.
+Pre-compiled compact theme, **Lucide Icons** (Blade components, PHP enum, and automatic Filament UI replacement), and panel defaults (`sidebarWidth: 15rem`, `collapsedSidebarWidth: 3.5rem`) for **Filament v5**.
 
 Install once in a fresh Laravel + Filament v5 project — no Vite or npm setup required.
 
@@ -34,6 +34,7 @@ php artisan vendor:publish --tag="filament-compact-theme-config"
 return [
     'auto_apply' => true,
     'theme' => true,
+    'icons' => true,
     'sidebar_width' => '15rem',
     'collapsed_sidebar_width' => '3.5rem',
 ];
@@ -58,7 +59,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-To disable the compact theme CSS on a specific panel while keeping the sidebar widths:
+To disable the compact theme CSS on a specific panel while keeping the sidebar widths and Lucide icons:
 
 ```php
 ->plugin(
@@ -66,7 +67,81 @@ To disable the compact theme CSS on a specific panel while keeping the sidebar w
 )
 ```
 
+To disable automatic Lucide icon replacement on a specific panel (keeping Filament's default Heroicons):
+
+```php
+->plugin(
+    CompactThemePlugin::make()->withoutIcons()
+)
+```
+
 If `auto_apply` is set to `false` in `config/filament-compact-theme.php`, register the plugin manually per panel with `->plugin(CompactThemePlugin::make())`.
+
+---
+
+## Lucide Icons
+
+This package includes [`mallardduck/blade-lucide-icons`](https://github.com/mallardduck/blade-lucide-icons) and automatically replaces all built-in Filament v5 UI icon aliases with Lucide icons when a panel boots.
+
+### Overriding Individual Icons
+
+Your own `$panel->icons([...])` and `FilamentIcon::register([...])` calls always take precedence over the plugin's defaults:
+
+```php
+use Filament\View\PanelsIconAlias;
+use Siddiqar\FilamentCompactTheme\Icons\Lucide;
+
+$panel->icons([
+    PanelsIconAlias::PAGES_DASHBOARD_NAVIGATION_ITEM => Lucide::LayoutDashboard,
+]);
+```
+
+### Using the `Lucide` Enum
+
+`Siddiqar\FilamentCompactTheme\Icons\Lucide` implements Filament's `ScalableIcon` contract and works anywhere `Heroicon` is accepted (Resources, Actions, Forms, Tables, Infolists, and `HasIcon` enums):
+
+```php
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
+use Siddiqar\FilamentCompactTheme\Icons\Lucide;
+
+class UserResource extends Resource
+{
+    protected static string | BackedEnum | null $navigationIcon = Lucide::Users;
+
+    // ...
+}
+
+TextInput::make('email')
+    ->prefixIcon(Lucide::Mail);
+
+Action::make('export')
+    ->icon(Lucide::Download);
+```
+
+### Using Lucide in Blade
+
+All Lucide icons are also available as Blade components and via `svg()` / `<x-filament::icon>`:
+
+```blade
+<x-lucide-house class="size-5" />
+
+@svg('lucide-search', 'size-4')
+
+<x-filament::icon :icon="\Siddiqar\FilamentCompactTheme\Icons\Lucide::Settings" class="size-5" />
+```
+
+### Regenerating the `Lucide` Enum
+
+When updating `mallardduck/blade-lucide-icons` to a newer icon release, regenerate `src/Icons/Lucide.php`:
+
+```bash
+composer generate-icons
+# or
+php bin/generate-icons.php
+```
 
 ---
 

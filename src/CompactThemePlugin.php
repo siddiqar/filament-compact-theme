@@ -6,6 +6,8 @@ use Closure;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Concerns\EvaluatesClosures;
+use Filament\Support\Icons\IconManager;
+use Siddiqar\FilamentCompactTheme\Icons\LucideIcons;
 
 class CompactThemePlugin implements Plugin
 {
@@ -16,6 +18,8 @@ class CompactThemePlugin implements Plugin
     public const THEME_ID = 'filament-compact-theme';
 
     protected bool|Closure|null $hasTheme = null;
+
+    protected bool|Closure|null $hasIcons = null;
 
     protected string|Closure|null $sidebarWidth = null;
 
@@ -59,6 +63,27 @@ class CompactThemePlugin implements Plugin
         }
 
         return (bool) config('filament-compact-theme.theme', true);
+    }
+
+    public function icons(bool|Closure $condition = true): static
+    {
+        $this->hasIcons = $condition;
+
+        return $this;
+    }
+
+    public function withoutIcons(): static
+    {
+        return $this->icons(false);
+    }
+
+    public function hasIcons(): bool
+    {
+        if ($this->hasIcons !== null) {
+            return (bool) $this->evaluate($this->hasIcons);
+        }
+
+        return (bool) config('filament-compact-theme.icons', true);
     }
 
     public function sidebarWidth(string|Closure|null $width): static
@@ -114,6 +139,19 @@ class CompactThemePlugin implements Plugin
 
     public function boot(Panel $panel): void
     {
-        //
+        if (! $this->hasIcons()) {
+            return;
+        }
+
+        $iconManager = app(IconManager::class);
+        $icons = [];
+
+        foreach (LucideIcons::all() as $alias => $icon) {
+            if ($iconManager->resolve($alias) === null) {
+                $icons[$alias] = $icon;
+            }
+        }
+
+        $iconManager->register($icons);
     }
 }
